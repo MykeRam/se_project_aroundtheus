@@ -61,8 +61,8 @@ const imagePopup = new PopupWithImage("#modal_type-preview");
 imagePopup.setEventListeners();
 
 /* -------------------- Card Section -------------------- */
-function handleCardClick(link, name) {
-  imagePopup.open({ name, link });
+function handleCardClick(link, name, trigger) {
+  imagePopup.open({ name, link, trigger });
 }
 
 const deleteConfirmPopup = new PopupWithConfirmation("#delete-confirm-modal");

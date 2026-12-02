@@ -62,7 +62,21 @@
   position: relative;
   width: 282px;
   height: 282px;
+}
+
+.card__image-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+.card__image-button:focus-visible {
+  outline: 3px solid #1d65d8;
+  outline-offset: -3px;
 }
 
 

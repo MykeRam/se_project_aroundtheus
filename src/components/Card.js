@@ -44,8 +44,8 @@ export default class Card {
       });
     }
 
-    this._cardImage.addEventListener("click", () => {
-      this._handleImageClick(this._link, this._name);
+    this._cardImageButton.addEventListener("click", (evt) => {
+      this._handleImageClick(this._link, this._name, evt.currentTarget);
     });
   }
 
@@ -70,6 +70,7 @@ export default class Card {
     this._element = this._getTemplate();
 
     this._cardImage = this._element.querySelector(".card__image");
+    this._cardImageButton = this._element.querySelector(".card__image-button");
     this._likeButton = this._element.querySelector(".card__like-button");
     this._deleteButton = this._element.querySelector(".card__delete-button");
 
@@ -80,6 +81,7 @@ export default class Card {
 
     this._cardImage.src = this._link;
     this._cardImage.alt = this._name;
+    this._cardImageButton.setAttribute("aria-label", `Open photo: ${this._name}`);
     this._element.querySelector(".card__title").textContent = this._name;
     this._deleteButton?.setAttribute("aria-label", `Delete ${this._name}`);
 

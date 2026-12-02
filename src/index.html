@@ -214,7 +214,13 @@
     </form>
   </div>
 </div>
-    <div class="modal" id="modal_type-preview">
+    <div
+      class="modal"
+      id="modal_type-preview"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="image-preview-caption"
+    >
       <div class="modal__container modal__container_type_preview">
         <button
           type="button"
@@ -222,7 +228,7 @@
           aria-label="Close image preview"
         ></button>
         <img alt="" class="card__image_preview"/>
-        <p class="modal__caption"></p>
+        <p class="modal__caption" id="image-preview-caption"></p>
       </div>
     </div>
 
@@ -231,7 +237,9 @@
     <template id="card-template">
       <li class="card">
         <div class="card__image-container">
-          <img alt="" class="card__image" />
+          <button type="button" class="card__image-button">
+            <img alt="" class="card__image" />
+          </button>
           <button
             type="button"
             class="card__delete-button"

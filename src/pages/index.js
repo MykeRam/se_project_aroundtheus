@@ -10,6 +10,19 @@ import PopupWithConfirmation from "../components/PopupWithConfirmation.js";
 import { validationConfig } from "../utils/utils.js";
 import Api from "../components/Api.js";
 
+const appStatus = document.querySelector("#app-status");
+let statusTimeout;
+
+function showAppError(message) {
+  appStatus.textContent = message;
+  appStatus.hidden = false;
+  window.clearTimeout(statusTimeout);
+  statusTimeout = window.setTimeout(() => {
+    appStatus.hidden = true;
+    appStatus.textContent = "";
+  }, 8000);
+}
+
 const api = new Api({
   baseUrl: "https://around-api.en.tripleten-services.com/v1",
   headers: {
@@ -61,7 +74,11 @@ function createCard(cardData) {
     "#card-template",
     handleCardClick,
     (cardId, isLiked) => {
-      return isLiked ? api.dislikeCard(cardId) : api.likeCard(cardId);
+      const request = isLiked ? api.dislikeCard(cardId) : api.likeCard(cardId);
+      return request.catch((err) => {
+        showAppError("Couldn't update this like. Please try again.");
+        throw err;
+      });
     },
     (cardId) => {
       deleteConfirmPopup.open();
@@ -72,7 +89,10 @@ function createCard(cardData) {
             card.removeCard();
             deleteConfirmPopup.close();
           })
-          .catch((err) => console.error("Delete error:", err));
+          .catch((err) => {
+            console.error("Delete error:", err);
+            showAppError("Couldn't delete this place. Please try again.");
+          });
       });
     },
     currentUserId
@@ -103,7 +123,10 @@ api.getAppInfo()
     userInfo.setUserAvatar(userData.avatar);
     cardSection.renderItems(cards);
   })
-  .catch((err) => console.error("APP INFO ERROR:", err));
+  .catch((err) => {
+    console.error("APP INFO ERROR:", err);
+    showAppError("Couldn't load your profile and places. Refresh to try again.");
+  });
 
 
 /* -------------------- Popups With Forms -------------------- */
@@ -122,7 +145,10 @@ const profilePopup = new PopupWithForms("#profile-edit-modal", (inputValues) => 
       profilePopup.close();
       formValidators["profile-form"].disableSubmitButton();
     })
-    .catch((err) => console.error("Profile update error:", err))
+    .catch((err) => {
+      console.error("Profile update error:", err);
+      showAppError("Couldn't save your profile. Please try again.");
+    })
     .finally(() => {
       profilePopup.renderLoading(false);
     });
@@ -143,7 +169,10 @@ const addCardPopup = new PopupWithForms("#add-card-modal", (inputValues) => {
       addCardPopup.close();
       formValidators["card-form"].disableSubmitButton();
     })
-    .catch((err) => console.error("Add card error:", err))
+    .catch((err) => {
+      console.error("Add card error:", err);
+      showAppError("Couldn't add this place. Please try again.");
+    })
     .finally(() => addCardPopup.renderLoading(false));
 });
 
@@ -158,7 +187,10 @@ const avatarPopup = new PopupWithForms("#avatar-edit-modal", (inputValues) => {
       avatarPopup.close();
       formValidators["avatar-form"].disableSubmitButton();
     })
-    .catch((err) => console.error("Avatar update error:", err))
+    .catch((err) => {
+      console.error("Avatar update error:", err);
+      showAppError("Couldn't update your profile picture. Please try again.");
+    })
     .finally(() => avatarPopup.renderLoading(false));
 });
 

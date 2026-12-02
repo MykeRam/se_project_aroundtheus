@@ -1,78 +1,80 @@
 # Around The U.S.
 
-Around The U.S. is a responsive photo gallery built with vanilla JavaScript. It lets users manage a profile and a collection of places through the TripleTen Around API.
+A responsive photo gallery for sharing and exploring places around the United States. Users can update a profile, add place cards, like photos, and preview images. Profile and card updates are saved through the TripleTen Around API.
 
-**Live demo:** [mykeram.github.io/se_project_aroundtheus](https://mykeram.github.io/se_project_aroundtheus/)
+[Open the live demo](https://mykeram.github.io/se_project_aroundtheus/)
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/gallery.jpg" width="32%" alt="Gallery page with a profile and place cards" />
+  <img src="screenshots/add-place-modal.jpg" width="32%" alt="New place form open over the gallery" />
+  <img src="screenshots/image-preview.jpg" width="32%" alt="Place photo expanded in the image preview" />
+</p>
 
 ## Features
 
-- Load the current profile and place cards from the API
-- Edit profile details and the profile avatar
-- Add new place cards
-- Like and unlike cards
-- Delete cards with a confirmation dialog
-- Open card images in a full-size preview
-- Validate forms as users enter information
-- Use the interface on desktop and mobile screens
+- Load profile data and place cards from the API
+- Edit profile details and profile picture
+- Add and delete place cards, with a confirmation step before deletion
+- Like and unlike cards, with the state saved to the API
+- Open photos in a larger preview
+- Validate forms as users type
+- Use the responsive layout on desktop and mobile screens
 
-## Built with
+## Implementation highlights
 
-- HTML, CSS, and JavaScript (ES modules and classes)
-- Webpack and Babel
-- TripleTen Around API
-- Normalize.css and Inter fonts
+- **Modular JavaScript:** ES modules and reusable classes organize cards, popups, profile data, API calls, and form validation.
+- **API integration:** A shared API class handles profile, card, and like requests. The interface updates from successful API responses.
+- **Form validation:** A reusable validator uses the browser’s Constraint Validation API and displays field-level feedback.
+- **Responsive styling:** CSS is organized into BEM-style blocks, with dedicated styles for the profile, cards, modals, and page layout.
 
-## Getting started
+## Tech stack
 
-### Requirements
+HTML · CSS · JavaScript · Webpack · Babel · TripleTen Around API
 
-- Node.js and npm
+## Run locally
 
-### Install dependencies
+**Requirements:** Node.js and npm.
 
 ```bash
 npm install
-```
-
-### Run the development server
-
-```bash
 npm run dev
 ```
 
-Webpack starts the development server at [http://localhost:8080](http://localhost:8080) and opens the app in a browser.
+Webpack opens the development server at [http://localhost:8080](http://localhost:8080).
 
-### Build for production
+Create a production build with:
 
 ```bash
 npm run build
 ```
 
-The production bundle is written to `dist/`.
+The generated files are written to `dist/`.
 
-### Deploy to GitHub Pages
+## Deploy
 
 ```bash
 npm run deploy
 ```
 
-This command builds the app and publishes the `dist/` directory using `gh-pages`. It requires GitHub Pages deployment access for the configured repository.
+The deploy script builds the app and publishes `dist/` to the configured GitHub Pages branch. It requires permission to push to the repository.
 
 ## Project structure
 
 ```text
 src/
 ├── blocks/       # Page, profile, card, modal, and footer styles
-├── components/   # Cards, popups, profile, API, and form validation classes
+├── components/   # API, cards, popups, profile, and validation classes
 ├── images/       # Image and icon assets
 ├── pages/        # Application entry point and stylesheet imports
-├── utils/        # Shared constants and validation configuration
-├── vendor/       # Normalize.css and font assets
-├── index.html    # HTML template
+├── utils/        # Shared validation configuration
+├── vendor/       # Normalize.css and Inter fonts
+└── index.html    # HTML template
+screenshots/     # README screenshots
+webpack.config.cjs
 ```
 
-Webpack configuration is in `webpack.config.cjs`; npm scripts and dependencies are in `package.json`.
+## Design
 
-## Design reference
-
-[Around The U.S. Sprint 3 design in Figma](https://www.figma.com/file/ii4xxsJ0ghevUOcssTlHZv/Sprint-3%3A-Around-the-US?node-id=0%3A1)
+[Original Sprint 3 design in Figma](https://www.figma.com/file/ii4xxsJ0ghevUOcssTlHZv/Sprint-3%3A-Around-the-US?node-id=0%3A1)

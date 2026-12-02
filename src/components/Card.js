@@ -54,6 +54,11 @@ export default class Card {
       "card__like-button_active",
       this._isLiked
     );
+    this._likeButton.setAttribute("aria-pressed", String(this._isLiked));
+    this._likeButton.setAttribute(
+      "aria-label",
+      `${this._isLiked ? "Unlike" : "Like"} ${this._name}`
+    );
   }
 
   removeCard() {
@@ -76,6 +81,7 @@ export default class Card {
     this._cardImage.src = this._link;
     this._cardImage.alt = this._name;
     this._element.querySelector(".card__title").textContent = this._name;
+    this._deleteButton?.setAttribute("aria-label", `Delete ${this._name}`);
 
     this._renderLikeState();
     this._setEventListeners();

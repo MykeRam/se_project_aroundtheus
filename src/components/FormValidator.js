@@ -21,6 +21,7 @@ export default class FormValidator {
       `#${inputElement.id}-error`
     );
     inputElement.classList.add(this._inputErrorClass);
+    inputElement.setAttribute("aria-invalid", "true");
     errorElement.textContent = errorMessage;
     errorElement.classList.add(this._errorClass);
   }
@@ -31,6 +32,7 @@ export default class FormValidator {
       `#${inputElement.id}-error`
     );
     inputElement.classList.remove(this._inputErrorClass);
+    inputElement.removeAttribute("aria-invalid");
     errorElement.textContent = "";
     errorElement.classList.remove(this._errorClass);
   }

@@ -1,8 +1,8 @@
 {
   "name": "se_project_aroundtheus",
   "version": "1.0.0",
-  "description": "A responsive, interactive gallery where users can edit profile information, add new places as cards, like or delete cards, and view full-size image previews.   This project demonstrates modular JavaScript, object-oriented programming, and real-time form validation using reusable classes.",
-  "homepage": "https://github.com/MykeRam/se_project_aroundtheus#readme",
+  "description": "A responsive photo gallery where users can manage a profile, share places, and like photos using the TripleTen Around API.",
+  "homepage": "https://mykeram.github.io/se_project_aroundtheus/",
   "bugs": {
     "url": "https://github.com/MykeRam/se_project_aroundtheus/issues"
   },
@@ -37,5 +37,11 @@
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.2"
   },
-  "keywords": []
+  "keywords": [
+    "photo gallery",
+    "around the us",
+    "javascript",
+    "webpack",
+    "tripleten"
+  ]
 }

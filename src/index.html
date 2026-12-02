@@ -2,9 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="" />
+    <meta
+      name="description"
+      content="Explore places around the U.S. in a community photo gallery. Update your profile, share places, and like photos."
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Around The U.S</title>
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Around The U.S. | Photo Gallery" />
+    <meta
+      property="og:description"
+      content="Explore places around the U.S. in a community photo gallery."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://mykeram.github.io/se_project_aroundtheus/"
+    />
+    <title>Around The U.S. | Photo Gallery</title>
   </head>
   <body class="page">
     <div class="page__content">
@@ -20,7 +34,7 @@
           <div class="profile__avatar">
     <img
       src="./images/Jacques-cousteau.jpg"
-      alt="Avatar"
+      alt="Profile portrait"
       class="profile__image"
     />
     <button
@@ -35,10 +49,15 @@
               type="button"
               class="profile__edit-button"
               id="profile-edit-button"
+              aria-label="Edit profile"
             ></button>
             <p class="profile__description">Explorer</p>
           </div>
-          <button type="button" class="profile__add-button"></button>
+          <button
+            type="button"
+            class="profile__add-button"
+            aria-label="Add a place"
+          ></button>
         </section>
         <section class="cards page__section">
           <ul class="cards__list"></ul>
@@ -52,7 +71,11 @@
     <!-- Edit Profile Modal -->
     <div class="modal" id="profile-edit-modal">
       <div class="modal__container">
-        <button type="button" class="modal__close"></button>
+        <button
+          type="button"
+          class="modal__close"
+          aria-label="Close edit profile"
+        ></button>
         <h2 class="modal__heading">Edit Profile</h2>
         <form class="modal__form" name="profile-form">
           <label class="modal__label">
@@ -61,6 +84,7 @@
               name="title"
               class="modal__input modal__input_type_name"
               placeholder="Jacques Cousteau"
+              aria-label="Name"
               minlength="2"
               maxlength="40"
               required
@@ -74,6 +98,7 @@
               name="description"
               class="modal__input modal__input_type_description"
               placeholder="Explorer"
+              aria-label="About"
               minlength="2"
               maxlength="200"
               required
@@ -98,7 +123,11 @@
     <!--add card modal-->
     <div class="modal" id="add-card-modal">
       <div class="modal__container">
-        <button type="button" class="modal__close"></button>
+        <button
+          type="button"
+          class="modal__close"
+          aria-label="Close new place form"
+        ></button>
         <h2 class="modal__heading">New Place</h2>
         <form class="modal__form" id="add-card-form" name="card-form">
           <label class="modal__label">
@@ -108,6 +137,7 @@
               id="card-title-input"
               class="modal__input modal__input_type_title"
               placeholder="Title"
+              aria-label="Place name"
               minlength="2"
               maxlength="40"
               required
@@ -122,6 +152,7 @@
               id="card-url-input"
               class="modal__input modal__input_type_url"
               placeholder="Image URL"
+              aria-label="Place image URL"
               required
             />
             <span class="modal__error" id="card-url-input-error"></span>
@@ -140,7 +171,11 @@
 <!-- Edit Avatar Modal -->
 <div class="modal" id="avatar-edit-modal">
   <div class="modal__container">
-    <button type="button" class="modal__close"></button>
+    <button
+      type="button"
+      class="modal__close"
+      aria-label="Close avatar form"
+    ></button>
     <h2 class="modal__heading">Change profile picture</h2>
     <form class="modal__form" name="avatar-form">
       <label class="modal__label">
@@ -149,6 +184,7 @@
           name="avatar"
           class="modal__input modal__input_type_avatar"
           placeholder="Image URL"
+          aria-label="Profile image URL"
           required
           id="avatar-url-input"
         />
@@ -164,7 +200,11 @@
 <!-- Delete confirmation modal -->
 <div class="modal" id="delete-confirm-modal">
   <div class="modal__container">
-    <button type="button" class="modal__close"></button>
+      <button
+        type="button"
+        class="modal__close"
+        aria-label="Close confirmation"
+      ></button>
     <h2 class="modal__heading">Are you sure?</h2>
 
     <form class="modal__form" name="delete-form">
@@ -179,6 +219,7 @@
         <button
           type="button"
           class="modal__close modal__close_preview"
+          aria-label="Close image preview"
         ></button>
         <img alt="" class="card__image_preview"/>
         <p class="modal__caption"></p>
@@ -189,11 +230,20 @@
       <li class="card">
         <div class="card__image-container">
           <img alt="" class="card__image" />
-          <button type="button" class="card__delete-button"></button>
+          <button
+            type="button"
+            class="card__delete-button"
+            aria-label="Delete place"
+          ></button>
         </div>
         <div class="card__description">
           <h3 class="card__title"></h3>
-          <button type="button" class="card__like-button"></button>
+          <button
+            type="button"
+            class="card__like-button"
+            aria-label="Like place"
+            aria-pressed="false"
+          ></button>
         </div>
       </li>
     </template>
